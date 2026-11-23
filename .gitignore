@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.bak
+nohup.out
+.DS_Store
+.Rhistory

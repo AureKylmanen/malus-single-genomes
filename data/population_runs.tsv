@@ -1,0 +1,40 @@
+population	species	accession	biosample	label
+sylvestris_dk	Malus_sylvestris	SRR34169981	SAMN49557410	A035
+sylvestris_dk	Malus_sylvestris	SRR34169976	SAMN49557415	A040
+sylvestris_dk	Malus_sylvestris	SRR34169874	SAMN49557467	E18
+sylvestris_dk	Malus_sylvestris	SRR34169920	SAMN49557445	D16
+sylvestris_dk	Malus_sylvestris	SRR34169877	SAMN49557465	E16
+sylvestris_dk	Malus_sylvestris	SRR34169945	SAMN49557422	C03
+sylvestris_dk	Malus_sylvestris	SRR34169878	SAMN49557464	E15
+sylvestris_dk	Malus_sylvestris	SRR34169946	SAMN49557421	C02
+baccata	Malus_baccata	SRR34169895	SAMN49557498	PC-42
+baccata	Malus_baccata	SRR34169894	SAMN49557499	PS-13
+baccata	Malus_baccata	SRR34169893	SAMN49557500	PS-14
+baccata	Malus_baccata	SRR34169892	SAMN49557501	PS-14a
+baccata	Malus_baccata	SRR34169891	SAMN49557502	PS-15
+baccata	Malus_baccata	SRR34169890	SAMN49557503	PS-16
+baccata	Malus_baccata	SRR34169889	SAMN49557504	PS-17
+baccata	Malus_baccata	SRR34169888	SAMN49557505	PS-20
+baccata	Malus_baccata	SRR34169875	SAMN49557506	PX-01
+baccata	Malus_baccata	SRR34169873	SAMN49557507	PX-03
+ioensis	Malus_ioensis	SAMN04490961	SAMN04490961	PI613892
+ioensis	Malus_ioensis	SAMN04455436	SAMN04455436	PI590013
+ioensis	Malus_ioensis	SAMN04455338	SAMN04455338	PI590009
+ioensis	Malus_ioensis	SAMN04455258	SAMN04455258	PI590007
+ioensis	Malus_ioensis	SAMN04455024	SAMN04455024	PI590006
+ioensis	Malus_ioensis	SAMN04455016	SAMN04455016	PI590004
+ioensis	Malus_ioensis	SAMN04455012	SAMN04455012	PI590003
+ioensis	Malus_ioensis	SAMN04451519	SAMN04451519	PI589258
+ioensis	Malus_ioensis	SAMN04451335	SAMN04451335	PI588759
+domestica	Malus_domestica	SRR34169871	SAMN49557383	Perico
+domestica	Malus_domestica	SRR34169975	SAMN49557416	Xuanina
+domestica	Malus_domestica	SRR34169870	SAMN49557384	Raxao
+domestica	Malus_domestica	SRR34169896	SAMN49557381	Durn Arroes
+domestica	Malus_domestica	SRR34169970	SAMN49557378	De la Riega
+domestica	Malus_domestica	SRR34169885	SAMN49557377	Blanquina
+domestica	Malus_domestica	SRR34169959	SAMN49557379	Terica
+domestica	Malus_domestica	SRR34169906	SAMN49557488	Chata Encarnada
+domestica	Malus_domestica	SRR34169872	SAMN49557382	Regona
+domestica	Malus_domestica	SRR34169907	SAMN49557380	Collaos
+domestica	Malus_domestica	SRR34169869	SAMN49557385	Limon Monts
+domestica	Malus_domestica	SRR34169904	SAMN49557490	Mingan
