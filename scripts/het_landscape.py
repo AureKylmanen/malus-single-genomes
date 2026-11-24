@@ -24,7 +24,7 @@ Inputs (from the working directory):
   species_table.tsv                     include = yes species, GFF paths (as pin_pis.py and run_pinpis_all.py)
   selection/v2/<sp>.pinpis_genes.tsv    per-gene 0/4-fold het and site counts (pin_pis.py)
   <sp>/target_len.lst + FASTA .fai      chromosome set and lengths
-  selection/v2/pairwise_4fold.tsv  between-reference 4-fold divergence (columns pair_type, d_JC), optional
+  selection/v2/hump/pairwise_4fold.tsv  between-reference 4-fold divergence (columns pair_type, d_JC), optional
 Outputs (selection/v2/landscape/):
   <sp>.windows.tsv        per window: chrom, start, end, genes, 4-fold sites/hets, piS, state
   landscape_summary.tsv   per species: p_low, p_high, d_high, f (mixture), f (HMM), tracts, ...
@@ -158,7 +158,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--table", default="species_table.tsv")
     ap.add_argument("--genes-dir", default="selection/v2")
-    ap.add_argument("--pairwise", default="selection/v2/pairwise_4fold.tsv")
+    ap.add_argument("--pairwise", default="selection/v2/hump/pairwise_4fold.tsv")
     ap.add_argument("--out", default="selection/v2/landscape")
     ap.add_argument("--only", nargs="*", help="species to run (default: all include = yes)")
     ap.add_argument("--groups", help="TSV species<TAB>group (default: core = clades I+II of the species tree)")

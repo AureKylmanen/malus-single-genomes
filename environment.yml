@@ -24,12 +24,19 @@ dependencies:
   - htslib
   - vcftools
   - bedtools
+  - perl
+  # demography and divergence
+  - psmc
+  - paml             # codeml, evolver
+  - hyphy            # codon_alignments.py
   # genes, orthology, trees
   - busco=6.0.0
   - orthofinder=2.5.5
   - diamond
   - mafft=7.526
   - iqtree=3.1.4
+  - hmmer=3.4        # defence_genes.py
+  - eggnog-mapper=2  # orthogroups_constraint_go.py emapper
   # R (shift_detection.R)
   - r-base
   - r-ape
