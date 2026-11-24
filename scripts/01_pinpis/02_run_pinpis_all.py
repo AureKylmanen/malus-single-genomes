@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-02_run_pinpis_all.py - run pin_pis.py (QC + piN/piS) for every usable species
+02_run_pinpis_all.py - run pin_pis.py (QC + piN/piS) and omega_null.py (per-gene null model) for every usable species
 and merge the results into one cross-species table.
 
 Used for: Supplementary Table (species); hom-ALT/het ratios.
@@ -18,12 +18,12 @@ Step 1  build the species table (auto-detected; check and edit it before running
 Step 2  run everything (skips outputs that already exist; --force to redo):
     python3 02_run_pinpis_all.py run --jobs 4
   per species, in --outdir: <sp>.stitch_qc.tsv, <sp>.pinpis_genes.tsv, <sp>.pinpis_summary.tsv,
-  <sp>.homalt.txt
+  <sp>.pinpis_genes.null.tsv, <sp>.pinpis_genes.null_summary.tsv, <sp>.homalt.txt
   combined: pinpis_all_species.tsv
 
     python3 02_run_pinpis_all.py combine     # only re-merge existing outputs
 
-Run from the working directory (or set --base). Needs pin_pis.py in the
+Run from the working directory (or set --base). Needs pin_pis.py and omega_null.py in the
 same folder as this script; bcftools on PATH for the hom-ALT count (pysam fallback, slower).
 """
 import argparse
@@ -40,6 +40,7 @@ import pysam
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT_08 = os.path.join(HERE, "pin_pis.py")
+SCRIPT_10 = os.path.join(HERE, "omega_null.py")
 
 # Li et al. 2025 gene counts; asiatica reference (MA, GCA_033882615.1) is diploid
 POLYPLOID = {"angustifolia", "hupehensis", "x_platycarpa", "rockii", "sieboldii",
@@ -213,6 +214,8 @@ def run_species(row, outdir, force, sims, boot):
         sh([py, SCRIPT_08, "--qc"] + common, log); done.append("qc")
     if force or not os.path.exists(pre + ".pinpis_summary.tsv"):
         sh([py, SCRIPT_08] + common + ["--vcf", row["vcf"], "--boot", str(boot)], log); done.append("08")
+    if force or not os.path.exists(pre + ".pinpis_genes.null_summary.tsv"):
+        sh([py, SCRIPT_10, pre + ".pinpis_genes.tsv", "--sims", str(sims)], log); done.append("null")
     ha = pre + ".homalt.txt"
     concat = os.path.join(os.path.dirname(row["vcf"]), "concat.vcf.gz")
     if (force or not os.path.exists(ha)) and os.path.exists(concat):
@@ -274,32 +277,38 @@ def cmd_combine(args):
     het = read_summary(os.path.join(args.base, "het_only_summary.tsv"))
     cols = ["species", "annotation", "n_genes", "piN", "piS", "piN_piS", "ci_low", "ci_high",
             "mean_dp", "het_kept", "homalt", "homalt_het_ratio", "ref_group",
-            "qc_multi_exon_pct_bad"]
+            "qc_multi_exon_pct_bad", "omega_gt1_obs", "omega_gt1_exp", "obs_over_exp", "n_genes_q05"]
     out_rows = []
     for sp in sorted(table):
         pre = os.path.join(outdir, sp)
         s = read_summary(pre + ".pinpis_summary.tsv").get(sp)
         if not s:
             continue
+        n = read_summary(pre + ".pinpis_genes.null_summary.tsv").get(sp, {})
         h = het.get(sp, {})
         ha = open(pre + ".homalt.txt").read().strip() if os.path.exists(pre + ".homalt.txt") else ""
         ratio = f"{int(ha) / int(h['n_het_kept']):.3f}" if ha and h.get("n_het_kept", "0") != "0" else ""
+        def frac(a, b):
+            return f"{float(a) / float(b):.4f}" if a not in ("", None) and b not in ("", None) and float(b) else ""
         out_rows.append(dict(
             species=sp, annotation=table[sp]["annotation"], n_genes=s["n_genes"],
             piN=s["piN"], piS=s["piS"], piN_piS=s["piN_piS"], ci_low=s["ci_low"], ci_high=s["ci_high"],
             mean_dp=h.get("mean_dp", ""), het_kept=h.get("n_het_kept", ""), homalt=ha,
             homalt_het_ratio=ratio, ref_group=ref_group(ratio),
-            qc_multi_exon_pct_bad=qc_bad_multi(pre + ".stitch_qc.tsv")))
+            qc_multi_exon_pct_bad=qc_bad_multi(pre + ".stitch_qc.tsv"),
+            omega_gt1_obs=frac(n.get("obs_gt1"), n.get("obs_defined")),
+            omega_gt1_exp=frac(n.get("exp_gt1"), n.get("exp_defined")),
+            obs_over_exp=n.get("obs_over_exp", ""), n_genes_q05=n.get("n_q05", "")))
     out = os.path.join(outdir, "pinpis_all_species.tsv")
     with open(out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, delimiter="\t")
         w.writeheader()
         w.writerows(out_rows)
-    print(f"\n{'species':24s} {'genes':>6s} {'piS':>9s} {'piN/piS':>8s} {'95% CI':>15s} {'homALT/het':>10s} {'QC bad%':>7s}")
+    print(f"\n{'species':24s} {'genes':>6s} {'piS':>9s} {'piN/piS':>8s} {'95% CI':>15s} {'homALT/het':>10s} {'w>1 o/e':>8s} {'q<.05':>5s} {'QC bad%':>7s}")
     for r in out_rows:
         print(f"{r['species']:24s} {r['n_genes']:>6s} {float(r['piS']):9.5f} {float(r['piN_piS']):8.3f} "
-              f"{r['ci_low']:>7s}-{r['ci_high']:<7s} {r['homalt_het_ratio']:>10s} "
-              f"{r['qc_multi_exon_pct_bad']:>7s}")
+              f"{r['ci_low']:>7s}-{r['ci_high']:<7s} {r['homalt_het_ratio']:>10s} {r['obs_over_exp']:>8s} "
+              f"{r['n_genes_q05']:>5s} {r['qc_multi_exon_pct_bad']:>7s}")
     print(f"-> {out}")
 
 

@@ -15,8 +15,8 @@ genotyping of the main samples (SwarmGenomics; Kylmänen et al. 2026, *Molecular
 
 Scripts are grouped by analysis in numbered folders, in the order the analysis runs. Within a folder, numbered
 scripts are run in that order because each needs the output of the one before; scripts without a number are
-independent of each other and can run in any order once the earlier folders are done. `pin_pis.py` and
-`swarmgenomics_sample.bash` are called by other scripts and are not run directly.
+independent of each other and can run in any order once the earlier folders are done. `pin_pis.py`,
+`omega_null.py` and `swarmgenomics_sample.bash` are called by other scripts and are not run directly.
 
 Each script starts with a header that says what it does, what it reads and writes, and a `Used for:` line naming
 the part of the manuscript it produces; `python3 <script> --help` prints it with the options.
@@ -25,8 +25,9 @@ the part of the manuscript it produces; `python3 <script> --help` prints it with
 scripts/
   01_pinpis/            πN/πS per genome
     01_het_only_vcf.sh              heterozygous SNPs, depth 5 to twice the mean depth
-    02_run_pinpis_all.py            species_table.tsv; pin_pis.py for every species; hom-ALT/het ratio
+    02_run_pinpis_all.py            species_table.tsv; pin_pis.py and omega_null.py for every species; hom-ALT/het ratio
     pin_pis.py                      0-fold/4-fold sites and heterozygous sites per gene; πN, πS, πN/πS, gene bootstrap
+    omega_null.py                   genes with πN/πS > 1 expected if all genes shared the genome-wide ratio (Note S3)
   02_gene_sets/         orthology and shared gene sets
     01_species_tree.py              longest valid CDS per gene, BUSCO, codon alignments, IQ-TREE species tree
     02_orthogroups_constraint_go.py OrthoFinder; later also divergence dN/dS to Pyrus, constraint classes and GO terms
@@ -102,7 +103,7 @@ sample are listed in Supplementary Data S1.
 # πN/πS per genome
 python3 scripts/01_pinpis/02_run_pinpis_all.py table      # first: writes species_table.tsv - check by hand
 bash    scripts/01_pinpis/01_het_only_vcf.sh
-python3 scripts/01_pinpis/02_run_pinpis_all.py run --jobs 4
+python3 scripts/01_pinpis/02_run_pinpis_all.py run --jobs 4      # pin_pis.py + omega_null.py per species
 python3 scripts/02_gene_sets/01_species_tree.py all --threads 32 --jobs 4 --lineage eudicots_odb10
 python3 scripts/02_gene_sets/02_orthogroups_constraint_go.py orthofinder   # -> category/Orthogroups.tsv
 python3 scripts/02_gene_sets/03_gene_sets.py                             # -> selection/v2/sets/pinpis_<set>.tsv
