@@ -1,10 +1,5 @@
 # malus-single-genomes
 
-Analysis scripts for
-
-> Kylmänen A, Demir B, Gossmann TI. *Hybrid ancestry and lineage differences in nonsynonymous diversity across
-> apple species.* (in preparation)
-
 The repository contains the custom code behind the results: πN/πS from single genomes, the sample checks, the
 hybrid-ancestry tests, the comparative models, their robustness checks and the population-genetic analyses. Steps
 that only run standard software with the settings given in the Methods are not scripted here: read mapping and
@@ -77,25 +72,6 @@ Dependencies between folders: `02_gene_sets/03_gene_sets.py` needs the per-gene 
 `data/species_tree.nwk` is the species tree used in all comparative analyses; `data/population_runs.tsv` lists the
 trees of the four population samples.
 
-## Setup
-
-```bash
-conda env create -f environment.yml
-conda activate malus-single-genomes
-Rscript -e 'install.packages("PhylogeneticEM", repos = "https://cloud.r-project.org")'   # 05_lineage/shift_detection.R
-```
-
-SwarmGenomics and nQuire are installed separately. All scripts run from one working directory that holds one
-SwarmGenomics folder per species (`Malus_sylvestris/`, ...) and a link to the scripts:
-
-```bash
-cd /path/to/working_dir
-ln -s /path/to/malus-single-genomes/scripts scripts
-```
-
-The central input is `species_table.tsv`, one row per species (`species`, `include`, `fasta`, `gff`); the annotation
-must use the sequence names of the assembly the reads were mapped to. Assemblies, annotations and runs of every
-sample are listed in Supplementary Data S1.
 
 ## Order of the analysis
 
@@ -165,7 +141,3 @@ nQuire, unrelated by kinship, passing the allele-balance screen) are set in
 `popval_<population>/population/samples.tsv` before `03_population_pinpis.py run`; the decisions are in
 Supplementary Data S1. PRJNA1252109 was not in ENA at the time of analysis; `01_second_individuals.py add --ena-tsv`
 takes a run table in ENA format instead of an ENA lookup.
-
-## Citation and licence
-
-Please cite the paper above and SwarmGenomics. MIT licence (`LICENSE`).
